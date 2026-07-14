@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keba Guest House — Addis Ababa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coffee-950:#231510;
+    --coffee-800:#3E2A1E;
+    --coffee-600:#6B4A34;
+    --ochre-500:#C4922E;
+    --ochre-300:#E3C583;
+    --teal-600:#2E6A5E;
+    --ivory-100:#ECE6D8;
+    --ivory-050:#F6F2E8;
+    --line:rgba(35,21,16,0.14);
+    --shadow: 0 12px 30px rgba(35,21,16,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory-100);
+    color:var(--coffee-950);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- Tibeb border motif (used sparingly as a signature) ---------- */
+  .tibeb{
+    height:14px;
+    width:100%;
+    background:
+      repeating-linear-gradient(135deg,
+        var(--ochre-500) 0 10px,
+        var(--teal-600) 10px 20px,
+        var(--coffee-950) 20px 30px);
+    opacity:0.9;
+  }
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--ivory-050);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:1120px; margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.15rem;
+  }
+  .brand .mark{
+    width:30px;height:30px;border-radius:50%;
+    background:conic-gradient(var(--ochre-500), var(--teal-600), var(--coffee-800), var(--ochre-500));
+    flex-shrink:0;
+  }
+  nav.links{display:flex; gap:26px; font-size:0.92rem; font-weight:600;}
+  nav.links a{text-decoration:none; opacity:0.75; transition:opacity .2s;}
+  nav.links a:hover{opacity:1;}
+  .book-btn{
+    background:var(--coffee-950); color:var(--ivory-050);
+    padding:10px 20px; border-radius:100px; font-weight:700; font-size:0.88rem;
+    text-decoration:none; border:1px solid var(--coffee-950);
+    transition:transform .15s ease, background .2s ease;
+    white-space:nowrap;
+  }
+  .book-btn:hover{ background:var(--teal-600); border-color:var(--teal-600); transform:translateY(-1px); }
+  .nav-mobile-toggle{display:none;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:88px 28px 76px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 85% -10%, rgba(196,146,46,0.25), transparent 55%),
+      radial-gradient(ellipse at -10% 110%, rgba(46,106,94,0.20), transparent 55%),
+      var(--ivory-100);
+  }
+  .hero-inner{max-width:1120px; margin:0 auto; display:grid; grid-template-columns:1.2fr 0.9fr; gap:56px; align-items:center;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.78rem; font-weight:700; letter-spacing:0.09em; text-transform:uppercase;
+    color:var(--teal-600); margin-bottom:18px;
+  }
+  .eyebrow::before{content:"●"; color:var(--ochre-500); font-size:0.6rem;}
+  h1.hero-title{
+    font-size:clamp(2.6rem, 5vw, 4.1rem);
+    line-height:1.03;
+    color:var(--coffee-950);
+  }
+  h1.hero-title em{
+    font-style:italic; color:var(--teal-600);
+  }
+  .hero-sub{
+    margin-top:22px; font-size:1.08rem; line-height:1.6; color:var(--coffee-800);
+    max-width:46ch;
+  }
+  .hero-ctas{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .cta-primary{
+    background:var(--coffee-950); color:var(--ivory-050); padding:15px 28px;
+    border-radius:100px; font-weight:700; text-decoration:none; font-size:0.95rem;
+    box-shadow:var(--shadow);
+    transition:transform .15s ease;
+  }
+  .cta-primary:hover{transform:translateY(-2px);}
+  .cta-secondary{
+    padding:15px 24px; border-radius:100px; font-weight:700; font-size:0.95rem;
+    border:1.5px solid var(--coffee-950); text-decoration:none;
+  }
+  .rate-badge{
+    margin-top:34px; display:inline-flex; gap:18px; align-items:center;
+    background:var(--ivory-050); border:1px solid var(--line); border-radius:16px;
+    padding:14px 20px; box-shadow:var(--shadow);
+  }
+  .rate-badge .num{font-family:'Fraunces',serif; font-size:1.9rem; font-weight:700; color:var(--ochre-500); line-height:1;}
+  .rate-badge .lbl{font-size:0.78rem; color:var(--coffee-600); font-weight:600;}
+  .rate-badge .divider{width:1px; height:34px; background:var(--line);}
+
+  /* hero visual: stylized rating card instead of stock photo */
+  .hero-card{
+    background:var(--coffee-950); color:var(--ivory-050);
+    border-radius:22px; padding:34px; box-shadow:0 20px 50px rgba(35,21,16,0.28);
+    position:relative;
+  }
+  .hero-card::after{
+    content:""; position:absolute; inset:0; border-radius:22px; padding:1px;
+    background:linear-gradient(135deg, var(--ochre-500), transparent 40%, var(--teal-600));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;
+  }
+  .stars{color:var(--ochre-300); font-size:1.2rem; letter-spacing:2px;}
+  .hero-card .score{font-family:'Fraunces',serif; font-size:3.4rem; font-weight:700; margin:10px 0 2px;}
+  .hero-card .score-sub{opacity:0.75; font-size:0.9rem;}
+  .hero-card hr{border:none; border-top:1px solid rgba(255,255,255,0.14); margin:22px 0;}
+  .amenity-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .pill{
+    background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14);
+    padding:7px 13px; border-radius:100px; font-size:0.8rem; font-weight:600;
+  }
+
+  /* ---------- Section shell ---------- */
+  section{padding:88px 28px;}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(1.9rem, 3vw, 2.6rem);}
+  .section-head p{margin-top:14px; color:var(--coffee-600); font-size:1.02rem; line-height:1.6;}
+
+  /* ---------- Coffee-ceremony divider (signature element) ---------- */
+  .ceremony{
+    background:var(--coffee-950); color:var(--ivory-050);
+    padding:64px 28px;
+  }
+  .ceremony-inner{max-width:1120px; margin:0 auto;}
+  .ceremony-head{text-align:center; margin-bottom:44px;}
+  .ceremony-head .eyebrow{color:var(--ochre-300);}
+  .ceremony-head .eyebrow::before{color:var(--ochre-300);}
+  .ceremony-head h2{color:var(--ivory-050); font-size:clamp(1.7rem,3vw,2.2rem);}
+  .ceremony-head p{color:rgba(246,242,232,0.7); max-width:56ch; margin:14px auto 0;}
+  .rounds{display:grid; grid-template-columns:repeat(3,1fr); gap:32px; position:relative;}
+  .rounds::before{
+    content:""; position:absolute; top:34px; left:16.6%; right:16.6%; height:1px;
+    background:repeating-linear-gradient(90deg, rgba(246,242,232,0.35) 0 8px, transparent 8px 16px);
+  }
+  .round{text-align:center; position:relative;}
+  .round .cup{
+    width:68px; height:68px; margin:0 auto 18px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--ochre-300), var(--ochre-500) 55%, var(--coffee-800) 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; color:var(--coffee-950); font-size:1.4rem;
+    box-shadow:0 0 0 6px var(--coffee-950), 0 0 0 7px rgba(246,242,232,0.25);
+  }
+  .round h3{font-size:1.15rem; color:var(--ivory-050); margin-bottom:8px;}
+  .round p{color:rgba(246,242,232,0.68); font-size:0.92rem; line-height:1.55; max-width:30ch; margin:0 auto;}
+
+  /* ---------- Amenities grid ---------- */
+  .amenities-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:2px; background:var(--line); border:1px solid var(--line); border-radius:18px; overflow:hidden;}
+  .amenity{background:var(--ivory-050); padding:30px 26px; display:flex; gap:16px; align-items:flex-start;}
+  .amenity .icon{
+    width:40px; height:40px; border-radius:11px; flex-shrink:0;
+    background:var(--ivory-100); display:flex; align-items:center; justify-content:center;
+    font-size:1.15rem;
+  }
+  .amenity h3{font-size:1rem; font-family:'Manrope',sans-serif; font-weight:800; margin-bottom:4px;}
+  .amenity p{margin:0; font-size:0.88rem; color:var(--coffee-600); line-height:1.5;}
+
+  /* ---------- Reviews as postcards ---------- */
+  .reviews{background:var(--ivory-050);}
+  .postcards{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .postcard{
+    background:var(--ivory-100); border-radius:16px; padding:28px;
+    border:1px solid var(--line); position:relative; transform:rotate(var(--tilt,0deg));
+    transition:transform .2s ease;
+  }
+  .postcard:nth-child(1){--tilt:-1.4deg;}
+  .postcard:nth-child(2){--tilt:0.8deg;}
+  .postcard:nth-child(3){--tilt:-0.6deg;}
+  .postcard:hover{transform:rotate(0deg) translateY(-4px);}
+  .postcard .stars{color:var(--ochre-500); font-size:0.95rem; margin-bottom:14px;}
+  .postcard p.quote{font-family:'Fraunces',serif; font-size:1.05rem; line-height:1.5; font-style:italic; color:var(--coffee-950);}
+  .postcard .who{margin-top:18px; display:flex; align-items:center; gap:10px;}
+  .postcard .avatar{
+    width:34px; height:34px; border-radius:50%; background:var(--teal-600); color:var(--ivory-050);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; font-family:'Fraunces',serif;
+  }
+  .postcard .who .name{font-weight:700; font-size:0.86rem;}
+  .postcard .who .meta{font-size:0.76rem; color:var(--coffee-600);}
+
+  /* ---------- Location / nearby table ---------- */
+  .location-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+  .location-copy p{color:var(--coffee-600); line-height:1.65; font-size:1rem;}
+  .stat-row{display:flex; gap:28px; margin-top:26px;}
+  .stat{border-left:2px solid var(--ochre-500); padding-left:14px;}
+  .stat .n{font-family:'Fraunces',serif; font-size:1.6rem; font-weight:700;}
+  .stat .l{font-size:0.78rem; color:var(--coffee-600); font-weight:600;}
+  .nearby-list{border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--ivory-050);}
+  .nearby-row{display:flex; justify-content:space-between; align-items:center; padding:18px 22px; border-bottom:1px solid var(--line); gap:16px;}
+  .nearby-row:last-child{border-bottom:none;}
+  .nearby-row .n1{font-weight:700; font-size:0.94rem;}
+  .nearby-row .n2{font-size:0.78rem; color:var(--coffee-600); margin-top:2px;}
+  .nearby-row .price{font-family:'Fraunces',serif; font-weight:700; color:var(--teal-600); white-space:nowrap;}
+  .nearby-row.self{background:var(--coffee-950); color:var(--ivory-050);}
+  .nearby-row.self .n2{color:rgba(246,242,232,0.65);}
+  .nearby-row.self .price{color:var(--ochre-300);}
+
+  /* ---------- Booking band ---------- */
+  .book-band{
+    background:linear-gradient(120deg, var(--teal-600), var(--coffee-950));
+    color:var(--ivory-050); border-radius:24px; padding:56px; text-align:center;
+    max-width:1120px; margin:0 auto;
+  }
+  .book-band h2{color:var(--ivory-050); font-size:clamp(1.8rem,3vw,2.4rem);}
+  .book-band p{color:rgba(246,242,232,0.78); margin-top:12px; max-width:52ch; margin-left:auto; margin-right:auto;}
+  .book-band .cta-primary{background:var(--ivory-050); color:var(--coffee-950); margin-top:26px; display:inline-block;}
+  .book-band .cta-primary:hover{background:var(--ochre-300);}
+
+  /* ---------- Footer ---------- */
+  footer{padding:48px 28px 36px; text-align:center;}
+  footer .brand{justify-content:center; margin-bottom:14px;}
+  footer p{color:var(--coffee-600); font-size:0.85rem;}
+
+  @media (max-width:860px){
+    .hero-inner, .location-grid{grid-template-columns:1fr;}
+    .rounds{grid-template-columns:1fr; gap:38px;}
+    .rounds::before{display:none;}
+    .amenities-grid{grid-template-columns:1fr 1fr;}
+    .postcards{grid-template-columns:1fr;}
+    nav.links{display:none;}
+    .book-band{padding:36px 24px;}
+  }
+  @media (max-width:520px){
+    .amenities-grid{grid-template-columns:1fr;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+
+  :focus-visible{ outline:3px solid var(--teal-600); outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="mark"></span> Keba Guest House</div>
+    <nav class="links">
+      <a href="#stay">The stay</a>
+      <a href="#ceremony">Hospitality</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#location">Location</a>
+    </nav>
+    <a class="book-btn" href="#book">Book direct</a>
+  </div>
+  <div class="tibeb"></div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Bole, Addis Ababa</div>
+      <h1 class="hero-title">A warm door<br>near Bole, <em>every time.</em></h1>
+      <p class="hero-sub">Keba Guest House is a family-run 2-star stay a short ride from Bole International Airport — quiet rooms, honest prices, and the kind of hospitality guests come back to write home about.</p>
+      <div class="hero-ctas">
+        <a class="cta-primary" href="#book">Check availability</a>
+        <a class="cta-secondary" href="#stay">See the rooms</a>
+      </div>
+      <div class="rate-badge">
+        <div><div class="num">$17</div><div class="lbl">PER NIGHT, BOOKED DIRECT</div></div>
+        <div class="divider"></div>
+        <div><div class="num">4.8</div><div class="lbl">40 GUEST REVIEWS</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="stars">★★★★★</div>
+      <div class="score">4.8<span style="font-size:1.1rem; opacity:0.6;"> / 5</span></div>
+      <div class="score-sub">Rated by 40 travelers on Google</div>
+      <hr>
+      <div class="amenity-row">
+        <span class="pill">Free Wi-Fi</span>
+        <span class="pill">Free parking</span>
+        <span class="pill">Pool</span>
+        <span class="pill">Air-conditioned</span>
+        <span class="pill">Accessible</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stay">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The stay</div>
+      <h2>Everything a good guesthouse needs, nothing it doesn't.</h2>
+      <p>Rooms are simple and comfortable, the wifi works, and someone is always around to help you plan the next part of your trip.</p>
+    </div>
+    <div class="amenities-grid">
+      <div class="amenity"><div class="icon">📶</div><div><h3>Free Wi-Fi</h3><p>Fast enough for calls home, in every room.</p></div></div>
+      <div class="amenity"><div class="icon">🍳</div><div><h3>Paid breakfast</h3><p>Habesha and continental options each morning.</p></div></div>
+      <div class="amenity"><div class="icon">🚗</div><div><h3>Free parking</h3><p>On-site parking at no extra charge.</p></div></div>
+      <div class="amenity"><div class="icon">♿</div><div><h3>Accessible</h3><p>Step-free access to common areas.</p></div></div>
+      <div class="amenity"><div class="icon">🏊</div><div><h3>Pool</h3><p>A quiet spot to cool off after a long flight.</p></div></div>
+      <div class="amenity"><div class="icon">❄️</div><div><h3>Air-conditioned</h3><p>Every room, all year round.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ceremony" id="ceremony">
+  <div class="ceremony-inner">
+    <div class="ceremony-head">
+      <div class="eyebrow">How we host</div>
+      <h2>Hospitality in three rounds.</h2>
+      <p>Ethiopian coffee is served in three pours — Abol, Tona, Baraka — each one a little softer than the last. It's how we think about a guest's stay, too.</p>
+    </div>
+    <div class="rounds">
+      <div class="round">
+        <div class="cup">01</div>
+        <h3>Abol — the welcome</h3>
+        <p>A strong first impression: a clear check-in, a clean room, and someone who knows your name by evening.</p>
+      </div>
+      <div class="round">
+        <div class="cup">02</div>
+        <h3>Tona — the stay</h3>
+        <p>The days in between, handled quietly — directions, recommendations, whatever the trip needs next.</p>
+      </div>
+      <div class="round">
+        <div class="cup">03</div>
+        <h3>Baraka — the send-off</h3>
+        <p>The blessing round. A late check-out when we can manage it, and a door that's always open for next time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">From our guests</div>
+      <h2>Notes left at the front desk.</h2>
+    </div>
+    <div class="postcards">
+      <div class="postcard">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Every night here felt looked after. The team made sure I never had to figure anything out alone.</p>
+        <div class="who"><div class="avatar">A</div><div><div class="name">Guest, via Trip.com</div><div class="meta">Stayed 9 months ago</div></div></div>
+      </div>
+      <div class="postcard">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Abule, Biritu and Mesi run this place with real warmth — it felt like staying with family.</p>
+        <div class="who"><div class="avatar">B</div><div><div class="name">Guest, via Trip.com</div><div class="meta">Verified stay</div></div></div>
+      </div>
+      <div class="postcard">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Close to Bole, quiet at night, and the price is honest — exactly what a layover stay should be.</p>
+        <div class="who"><div class="avatar">M</div><div><div class="name">Guest, via Google</div><div class="meta">Verified stay</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap">
+    <div class="location-grid">
+      <div class="location-copy">
+        <div class="eyebrow">Where you'll be</div>
+        <h2>A quiet corner of a lively suburb.</h2>
+        <p>Keba sits in a sprawling residential suburb of Addis Ababa, close to Yeka Hill's walking trails and the centuries-old Washa Mikael rock-hewn church — a calmer base than the city center, with the airport still a short ride away.</p>
+        <div class="stat-row">
+          <div class="stat"><div class="n">3.5</div><div class="l">NEIGHBORHOOD SCORE</div></div>
+          <div class="stat"><div class="n">2★</div><div class="l">HOTEL CLASS</div></div>
+          <div class="stat"><div class="n">40</div><div class="l">GUEST REVIEWS</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:14px;">Nearby, for comparison</div>
+        <div class="nearby-list">
+          <div class="nearby-row self">
+            <div><div class="n1">Keba Guest House</div><div class="n2">Here · 4.8 ★</div></div>
+            <div class="price">$17/night</div>
+          </div>
+          <div class="nearby-row">
+            <div><div class="n1">Wib Guesthouse</div><div class="n2">0.6 km away · 4.3 ★</div></div>
+            <div class="price">ETB 2,910</div>
+          </div>
+          <div class="nearby-row">
+            <div><div class="n1">Ag Palace Hotel</div><div class="n2">0.7 km away · 3.7 ★</div></div>
+            <div class="price">ETB 3,475</div>
+          </div>
+          <div class="nearby-row">
+            <div><div class="n1">Yonas Hotel</div><div class="n2">0.8 km away · 3.8 ★</div></div>
+            <div class="price">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="book-band">
+    <div class="eyebrow" style="color:var(--ochre-300);">Book direct · best rate guaranteed</div>
+    <h2>Skip the booking fees. Come straight to us.</h2>
+    <p>Rooms from $17 a night, near Bole International Airport. No middleman markup — just the room, the rate, and a door that opens fast.</p>
+    <a class="cta-primary" href="#">Check availability</a>
+  </div>
+</section>
+
+<div class="tibeb"></div>
+<footer>
+  <div class="brand"><span class="mark"></span> Keba Guest House</div>
+  <p>Addis Ababa, Ethiopia · Check-in 2:00 PM · Check-out 11:00 AM</p>
+</footer>
+
+</body>
+</html>
